@@ -17,11 +17,11 @@ export async function createTempFile() {
     }
     return `${tempDir}/${id++}`;
 }
-export function fetchFile(url: string) {
-    return new InputFile({ url });
+export function fetchFile(url: string): AsyncIterable<Uint8Array> {
+    return new InputFile({ url }, "");
 }
-export function readFile(path: string) {
-    return new InputFile({ path });
+export function readFile(path: string): AsyncIterable<Uint8Array> {
+    return new InputFile({ path }, "");
 }
 export async function copyFile(src: string, dest: string) {
     if ("Deno" in globalThis) {
