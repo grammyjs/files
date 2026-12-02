@@ -5,14 +5,14 @@ export type { Api, Context, Transformer } from "@grammyjs/grammy";
 // Determine whether a file path is absolute
 export { isAbsolute as isAbsolutePath } from "node:path";
 
-const fs = globalThis.process?.getBuiltinModule("node:fs") ?? {};
+const fs = globalThis.process?.getBuiltinModule("node:fs/promises") ?? {};
 
 let id = 0, tempDir: string;
 export async function createTempFile() {
     if ("Deno" in globalThis) {
         tempDir ??= await Deno.makeTempDir({ prefix: "grammY" });
     } else {
-        tempDir ??= await fs.promises.mkdtemp(
+        tempDir ??= await fs.mkdtemp(
             `${process.getBuiltinModule("os").tmpdir()}/grammY`,
         );
     }
@@ -28,7 +28,7 @@ export async function copyFile(src: string, dest: string) {
     if ("Deno" in globalThis) {
         await Deno.copyFile(src, dest);
     } else {
-        await fs.promises.copyFile(src, dest);
+        await fs.copyFile(src, dest);
     }
 }
 // Copy a file from a URL to a file path
@@ -37,6 +37,6 @@ export async function downloadFile(url: string, dest: string) {
     if ("Deno" in globalThis) {
         await Deno.writeFile(dest, body);
     } else {
-        await fs.promises.writeFile(dest, body);
+        await fs.writeFile(dest, body);
     }
 }
