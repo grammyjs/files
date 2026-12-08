@@ -18,8 +18,8 @@ export async function createTempFile() {
     }
     return `${tempDir}/${id++}`;
 }
-async function fetchFile(url: URL | string, init?: RequestInit) {
-    const response = await fetch(url, init);
+export async function fetchFile(url: string) {
+    const response = await fetch(url);
     if (!response.ok || response.body === null) {
         await response.body?.cancel();
         throw new ResponseError(response);
@@ -42,7 +42,7 @@ export async function copyFile(src: string, dest: string) {
     }
 }
 // Copy a file from a URL to a file path
-export async function downloadFile(url: URL | string, dest: string) {
+export async function downloadFile(url: string, dest: string) {
     const body = await fetchFile(url);
     if ("Deno" in globalThis) {
         await Deno.writeFile(dest, body);
